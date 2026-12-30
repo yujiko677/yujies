@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#05070b">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="YUJIES SHOP — аватарка, баннер, проходка в клан и буст. Оформление заказа у админа @webcodim в Telegram.">
+  <title>YUJIES SHOP — товары для твоего профиля</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <script src="assets/config.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+
+  <!-- Иконки -->
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.7 8.7 0 0 1-3.7-.8L3.5 20.5l1.6-5.1A8.1 8.1 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3.2 8.4 8.4 0 0 1 21 11.5Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1.1.9-1.1 1.9"/><circle cx="12" cy="17" r=".9" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17 4.8-4.6 3.4 3.1 2.6-2.2 4.2 3.7"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v1.6a2.9 2.9 0 0 0 0 5.8v1.6a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-1.6a2.9 2.9 0 0 0 0-5.8V7.5Z"/><path d="M14.5 5v14" stroke-dasharray="2 3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.2H11L9.8 22 19.5 10.2H13L13 2Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.5-3.3 7.8-8 9-4.7-1.2-8-4.5-8-9V6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.6 5.3 3.2 8 8.5 8.5-5.3.6-8 3.2-8.5 8.5-.6-5.3-3.2-8-8.5-8.5 5.3-.6 8-3.2 8.5-8.5Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+
+  <!-- Фон -->
+  <div class="bg" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Шапка -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#top" aria-label="YUJIES SHOP — наверх">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <defs>
+              <linearGradient id="brandGrad" x1="14" y1="12" x2="34" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#c8ff2e"/><stop offset="1" stop-color="#ff7a1a"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 3.2 42 13.6v20.8L24 44.8 6 34.4V13.6L24 3.2Z" fill="#0d1117" stroke="#c8ff2e" stroke-width="2.2"/>
+            <path d="M24 11.5 34.2 28H13.8L24 11.5Z" fill="url(#brandGrad)"/>
+            <path d="M24 22.5v15.2" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">YUJIES <span class="brand__tag">SHOP</span></span>
+          <span class="brand__sub">цифровые товары</span>
+        </span>
+      </a>
+
+      <nav class="topnav" aria-label="Разделы магазина">
+        <button class="topnav__btn is-active" type="button" data-scroll="catalog">Товары</button>
+        <button class="topnav__btn" type="button" data-scroll="how">Как купить</button>
+        <button class="topnav__btn" type="button" data-scroll="faq">Вопросы</button>
+      </nav>
+
+      <a class="topbar__dm" href="https://t.me/webcodim" target="_blank" rel="noopener" data-dm="header">
+        <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+        <span class="topbar__dm-text">Написать админу</span>
+        <span class="topbar__dm-nick">@webcodim</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ГЕРОЙ -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero__content">
+        <div class="kicker hero__kicker"><span class="kicker__dot"></span>YUJIES SHOP · товары для своих</div>
+        <h1 class="hero__title" id="heroTitle">Твой профиль —<br><em class="hero__accent">твои</em> правила</h1>
+        <p class="hero__lead">Аватарка, баннер, проходка в клан и буст — в одном месте. Выбирай товар и пиши админу <b>@webcodim</b>: детали, сроки и оплату обсудите в личке.</p>
+        <div class="hero__actions">
+          <button class="btn btn--lime" type="button" data-scroll="catalog">
+            Смотреть товары
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+          </button>
+          <a class="btn btn--ghost" href="https://t.me/webcodim" target="_blank" rel="noopener" data-dm="hero">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+            Написать админу
+          </a>
+        </div>
+        <ul class="hero__facts" aria-label="Условия покупки">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>Оформление в Telegram</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Админ @webcodim</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Без корзины и регистрации</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="mock">
+          <span class="mock__ring mock__ring--a"></span>
+          <span class="mock__ring mock__ring--b"></span>
+          <div class="mock__card">
+            <div class="mock__cover">
+              <svg viewBox="0 0 360 150" fill="none">
+                <defs>
+                  <linearGradient id="mockCover" x1="0" y1="0" x2="360" y2="150" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#172436"/><stop offset=".55" stop-color="#0c121d"/><stop offset="1" stop-color="#1d1408"/>
+                  </linearGradient>
+                  <radialGradient id="mockGlowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(292 34) rotate(120) scale(170)">
+                    <stop stop-color="#c8ff2e" stop-opacity=".5"/><stop offset=".55" stop-color="#c8ff2e" stop-opacity=".08"/><stop offset="1" stop-color="#c8ff2e" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="mockGlowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(46 140) rotate(-40) scale(150)">
+                    <stop stop-color="#ff7a1a" stop-opacity=".34"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+                  </radialGradient>
+                  <pattern id="mockGrid" width="22" height="22" patternUnits="userSpaceOnUse">
+                    <path d="M22 0H0V22" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+                  </pattern>
+                  <linearGradient id="mockGold" x1="266" y1="16" x2="318" y2="74" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#c8ff2e"/><stop offset="1" stop-color="#ff7a1a"/>
+                  </linearGradient>
+                </defs>
+                <rect width="360" height="150" fill="url(#mockCover)"/>
+                <rect width="360" height="150" fill="url(#mockGrid)"/>
+                <rect width="360" height="150" fill="url(#mockGlowA)"/>
+                <rect width="360" height="150" fill="url(#mockGlowB)"/>
+                <circle cx="292" cy="46" r="58" stroke="rgba(200,255,46,.3)" stroke-dasharray="3 7"/>
+                <circle cx="292" cy="46" r="78" stroke="rgba(255,255,255,.07)"/>
+                <g transform="translate(266 20) scale(.92)">
+                  <path d="M28 2 52 16v28L28 58 4 44V16L28 2Z" fill="#0b111a" stroke="#c8ff2e" stroke-width="1.8"/>
+                  <path d="M28 12 41 34H15L28 12Z" fill="url(#mockGold)"/>
+                  <path d="M28 27v22" stroke="#c8ff2e" stroke-width="3.4" stroke-linecap="round"/>
+                </g>
+                <text x="22" y="86" font-family="Unbounded, sans-serif" font-weight="800" font-size="29" letter-spacing=".5" fill="#f2f5f8">YUJIES</text>
+                <text x="24" y="104" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="7.6" letter-spacing="3.2" fill="#c8ff2e">SHOP · ТВОЙ ПРОФИЛЬ</text>
+                <path d="M24 114h132" stroke="rgba(255,255,255,.16)"/>
+                <text x="24" y="131" font-family="'JetBrains Mono', monospace" font-weight="500" font-size="6.6" letter-spacing="1.5" fill="#93a0b4">АВАТАРКА · БАННЕР · ПРОХОДКА · БУСТ</text>
+              </svg>
+            </div>
+            <div class="mock__body">
+              <div class="mock__avatar">
+                <svg viewBox="0 0 48 48" fill="none">
+                  <path d="M24 5 41 14.8v18.4L24 43 7 33.2V14.8L24 5Z" fill="#0a0f17" stroke="rgba(10,15,23,.35)" stroke-width="1.5"/>
+                  <path d="M24 13 33.6 29H14.4L24 13Z" fill="#c8ff2e"/>
+                  <path d="M24 23v12" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="mock__info">
+                <div class="mock__name">Твой профиль</div>
+                <div class="mock__sub">@nickname · YUJIES</div>
+              </div>
+              <span class="mock__online">online</span>
+            </div>
+            <div class="mock__tiles">
+              <span class="mock__tile"><svg class="icon"><use href="#i-user"/></svg>Аватарка</span>
+              <span class="mock__tile"><svg class="icon"><use href="#i-image"/></svg>Баннер</span>
+              <span class="mock__tile mock__tile--hot"><svg class="icon"><use href="#i-ticket"/></svg>Проходка</span>
+            </div>
+          </div>
+          <span class="mock__chip mock__chip--a"><svg class="icon"><use href="#i-chat"/></svg>Заказ в ЛС</span>
+          <span class="mock__chip mock__chip--b"><svg class="icon"><use href="#i-bolt"/></svg>Буст</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бегущая строка -->
+    <div class="ticker" role="marquee" aria-label="Товары YUJIES SHOP">
+      <div class="ticker__track">
+        <div class="ticker__group">
+          <span class="ticker__item"><b>Аватарка</b></span><i class="ticker__sep"></i>
+          <span class="ticker__item"><b>Баннер</b></span><i class="ticker__sep"></i>
+          <span class="ticker__item"><b>Проходка в клан</b></span><i class="ticker__sep"></i>
+          <span class="ticker__item"><b>Буст</b></span><i class="ticker__sep"></i>
+          <span class="ticker__item ticker__item--alt">Оформление у <b>@webcodim</b></span><i class="ticker__sep"></i>
+        </div>
+        <div class="ticker__group" aria-hidden="true">
+          <span class="ticker__item"><b>Аватарка</b></span><i class="ticker__sep"></i>
+          <span class="ticker__item"><b>Баннер</b></span><i class="ticker__sep"></i>
+          <span class="ticker__item"><b>Проходка в клан</b></span><i class="ticker__sep"></i>
+          <span class="ticker__item"><b>Буст</b></span><i class="ticker__sep"></i>
+          <span class="ticker__item ticker__item--alt">Оформление у <b>@webcodim</b></span><i class="ticker__sep"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ТОВАРЫ -->
+    <section class="section catalog" id="catalog" aria-labelledby="catalogTitle">
+      <div class="section__head">
+        <div>
+          <div class="kicker">01 · Товары</div>
+          <h2 class="section__title" id="catalogTitle">Выбери, что нужно</h2>
+        </div>
+        <p class="section__note">Четыре позиции. Открой товар, посмотри детали и напиши админу — он подтвердит заказ и всё оформит в личке.</p>
+      </div>
+      <div class="shelf" id="shelf"></div>
+    </section>
+
+    <!-- КАК КУПИТЬ -->
+    <section class="section how" id="how" aria-labelledby="howTitle">
+      <div class="section__head">
+        <div>
+          <div class="kicker">02 · Как купить</div>
+          <h2 class="section__title" id="howTitle">Три шага — и товар твой</h2>
+        </div>
+        <p class="section__note">Никаких корзин и оплат на сайте. Всё общение и оформление — в Telegram, напрямую с админом.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num">01</span>
+          <h3 class="step__title">Выбираешь товар</h3>
+          <p class="step__text">Открой карточку и посмотри, что входит. Если нужен другой формат — скажи об этом админу.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">02</span>
+          <h3 class="step__title">Пишешь админу</h3>
+          <p class="step__text">Кнопка «Купить» откроет чат с <b>@webcodim</b> и подготовит сообщение с названием товара.</p>
+        </li>
+        <li class="step">
+          <span class="step__num">03</span>
+          <h3 class="step__title">Получаешь заказ</h3>
+          <p class="step__text">В личке согласуете детали, сроки и оплату. После этого админ передаёт готовый товар.</p>
+        </li>
+      </ol>
+
+      <div class="help-strip">
+        <div class="help-strip__text">
+          <span class="help-strip__script">Не нашёл своё?</span>
+          <p>Нужен другой формат, свой макет или просто есть вопрос — напиши админу. Обсудим задачу и найдём решение.</p>
+        </div>
+        <a class="btn btn--lime" href="https://t.me/webcodim" target="_blank" rel="noopener" data-dm="strip">
+          <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+          Написать @webcodim
+        </a>
+      </div>
+    </section>
+
+    <!-- ВОПРОСЫ -->
+    <section class="section faq-section" id="faq" aria-labelledby="faqTitle">
+      <div class="faq-layout">
+        <div class="faq-intro">
+          <div class="kicker">03 · Вопросы</div>
+          <h2 class="section__title" id="faqTitle">Коротко о главном</h2>
+          <p class="faq-intro__text">Собрали то, что спрашивают чаще всего. Если ответа нет — просто напиши админу, он на связи.</p>
+          <a class="btn btn--ghost" href="https://t.me/webcodim" target="_blank" rel="noopener" data-dm="faq">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+            Задать свой вопрос
+          </a>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Как купить товар?</summary>
+            <p>Открой карточку товара и нажми «Купить у @webcodim» — откроется чат с админом, а текст заявки скопируется в буфер. Если Telegram не подставил сообщение сам, просто вставь его в чат.</p>
+          </details>
+          <details>
+            <summary>Сколько стоит?</summary>
+            <p>Стоимость зависит от товара и задачи. Цену, сроки и способ оплаты админ называет в личном чате — на сайте никаких платежей нет.</p>
+          </details>
+          <details>
+            <summary>Что нужно для заказа?</summary>
+            <p>Опиши, что хочешь: например, ник для аватарки или детали буста. Админ подскажет, что подготовить, и назовёт условия.</p>
+          </details>
+          <details>
+            <summary>Как быстро я получу заказ?</summary>
+            <p>Сроки зависят от товара. Их вы согласуете с админом до начала работы — обычно всё обсуждается в том же чате.</p>
+          </details>
+          <details>
+            <summary>Можно ли заказать что-то своё?</summary>
+            <p>Да. Если нужного товара нет в списке, напиши @webcodim — обсудите идею, формат и условия.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 3.2 42 13.6v20.8L24 44.8 6 34.4V13.6L24 3.2Z" fill="#0d1117" stroke="#c8ff2e" stroke-width="2.2"/>
+            <path d="M24 11.5 34.2 28H13.8L24 11.5Z" fill="#ff7a1a"/>
+            <path d="M24 22.5v15.2" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <div>
+          <span class="brand__name">YUJIES <span class="brand__tag">SHOP</span></span>
+          <p>Цифровые товары для своего профиля. Оформление заказов — в Telegram у @webcodim.</p>
+        </div>
+      </div>
+      <div class="site-footer__links">
+        <button type="button" data-scroll="catalog">Товары</button>
+        <button type="button" data-scroll="how">Как купить</button>
+        <button type="button" data-scroll="faq">Вопросы</button>
+        <a href="https://t.me/webcodim" target="_blank" rel="noopener" data-dm="footer">Написать админу</a>
+      </div>
+      <div class="site-footer__fine">© 2026 YUJIES SHOP · Оформление заказов — в Telegram @webcodim · Платежей на сайте нет</div>
+    </div>
+  </footer>
+
+  <!-- Нижняя навигация (мобильные) -->
+  <nav class="tabbar" aria-label="Навигация по магазину">
+    <div class="tabbar__inner">
+      <button class="tab is-active" type="button" data-scroll="catalog">
+        <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>
+        <span>Товары</span>
+      </button>
+      <button class="tab" type="button" data-scroll="how">
+        <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>
+        <span>Как купить</span>
+      </button>
+      <a class="tab tab--dm" href="https://t.me/webcodim" target="_blank" rel="noopener" data-dm="tab">
+        <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+        <span>Админ</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Шторка товара -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet__panel" id="sheetPanel"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Для работы магазина нужен включённый JavaScript. Написать админу можно напрямую: <a href="https://t.me/webcodim">@webcodim</a>.</div>
+  </noscript>
+</body>
+</html>

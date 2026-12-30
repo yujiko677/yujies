@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YUJIES MAX — Launcher Concept</title>
+<style>
+  :root{
+    --bg:#07090d;
+    --bg2:#0b0f16;
+    --panel:rgba(255,255,255,.045);
+    --panel-2:rgba(255,255,255,.07);
+    --stroke:rgba(255,255,255,.085);
+    --stroke-2:rgba(255,255,255,.16);
+    --text:#f3f6f8;
+    --muted:#8e98a8;
+    --dim:#5e6776;
+    --lime:#c8ff2e;
+    --lime-2:#8fdd00;
+    --orange:#ff7a1a;
+    --cyan:#3ad6ff;
+    --pink:#ff3d9a;
+    --radius:26px;
+    --font:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:"Cascadia Mono","Consolas","JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- background ---------- */
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .bg::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(900px 620px at 8% -6%, rgba(200,255,46,.16), transparent 60%),
+      radial-gradient(820px 600px at 104% 10%, rgba(255,122,26,.14), transparent 62%),
+      radial-gradient(900px 700px at 55% 118%, rgba(58,214,255,.10), transparent 60%),
+      linear-gradient(180deg,#080b11 0%,#07090d 60%,#05070a 100%);
+  }
+  .bg::after{
+    content:"";position:absolute;inset:0;opacity:.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse at 50% 40%, #000 25%, transparent 82%);
+  }
+  .glow-line{
+    position:absolute;left:-10%;right:-10%;top:118px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(200,255,46,.45),rgba(255,122,26,.35),transparent);
+    opacity:.55;
+  }
+
+  /* ---------- layout ---------- */
+  .app{
+    position:relative;z-index:1;height:100vh;width:100%;
+    display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:84px minmax(0,1fr) 92px;gap:0;
+    padding:0 34px;
+    max-width:1920px;margin:0 auto;
+  }
+
+  /* ---------- top bar ---------- */
+  header{display:flex;align-items:center;gap:26px;min-width:0}
+  .brand{display:flex;align-items:center;gap:13px;flex:0 0 auto}
+  .logo{
+    width:46px;height:46px;position:relative;display:grid;place-items:center;
+    filter:drop-shadow(0 0 16px rgba(200,255,46,.35));
+  }
+  .logo svg{width:46px;height:46px;display:block}
+  .brand-name{font-weight:800;font-size:22px;letter-spacing:.06em;line-height:1}
+  .brand-name small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.34em;color:var(--muted);margin-top:5px}
+  .brand-max{
+    font-size:11px;font-weight:800;letter-spacing:.14em;color:#0b1000;
+    background:linear-gradient(135deg,var(--lime),#eaff9a);
+    padding:5px 9px;border-radius:8px;transform:skewX(-8deg);margin-left:2px;
+    box-shadow:0 0 22px rgba(200,255,46,.28);
+  }
+  nav{display:flex;gap:6px;margin-left:18px;padding:5px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--stroke)}
+  nav button{
+    all:unset;cursor:pointer;color:var(--muted);font-size:13.5px;font-weight:650;
+    padding:10px 18px;border-radius:11px;letter-spacing:.02em;transition:.2s;white-space:nowrap;
+  }
+  nav button:hover{color:var(--text)}
+  nav button.active{background:var(--text);color:#0a0d12;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+  .pill{
+    display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;
+    background:var(--panel);border:1px solid var(--stroke);font-size:13px;font-weight:600;color:#cfd6df;
+  }
+  .pill .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+  .pill.time{font-family:var(--mono);font-size:14px;letter-spacing:.04em;min-width:74px;justify-content:center}
+  .icon-btn{
+    width:44px;height:44px;border-radius:14px;display:grid;place-items:center;cursor:pointer;
+    background:var(--panel);border:1px solid var(--stroke);transition:.2s;color:#cfd6df;
+  }
+  .icon-btn:hover{background:var(--panel-2);border-color:var(--stroke-2);color:#fff}
+  .icon-btn svg{width:19px;height:19px}
+
+  /* ---------- main ---------- */
+  main{
+    display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:22px;
+    min-height:0;padding-bottom:10px;
+  }
+  .col{display:flex;flex-direction:column;gap:22px;min-height:0;min-width:0}
+
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.028));
+    border:1px solid var(--stroke);border-radius:var(--radius);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    position:relative;overflow:hidden;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:space-between;
+    padding:30px 32px 28px;
+    background:
+      radial-gradient(680px 420px at 86% 12%, rgba(255,122,26,.30), transparent 62%),
+      radial-gradient(560px 420px at 6% 108%, rgba(200,255,46,.16), transparent 60%),
+      linear-gradient(135deg,#12161d 0%,#0c1016 55%,#151009 100%);
+  }
+  .hero::before{
+    /* diagonal hazard stripes */
+    content:"";position:absolute;right:-70px;top:-70px;width:420px;height:420px;border-radius:50%;
+    background:repeating-linear-gradient(-45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 16px);
+    mask-image:radial-gradient(circle at 50% 50%, #000 0%, transparent 68%);
+    opacity:.8;pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:120px;
+    background:linear-gradient(0deg,rgba(0,0,0,.42),transparent);pointer-events:none;
+  }
+  .hero-top{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:750;letter-spacing:.22em;
+    color:var(--lime);text-transform:uppercase;margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--lime);border-radius:2px}
+  .hero h1{
+    font-size:clamp(46px,5.2vw,82px);line-height:.9;font-weight:850;letter-spacing:-.025em;
+    text-transform:uppercase;
+  }
+  .hero h1 em{
+    font-style:normal;color:transparent;
+    background:linear-gradient(100deg,#fff 10%,#ffd7b0 55%,var(--orange) 100%);
+    -webkit-background-clip:text;background-clip:text;
+  }
+  .hero-sub{margin-top:12px;color:#b6bfcc;font-size:15px;font-weight:500;letter-spacing:.01em}
+  .hero-sub span{color:var(--dim);margin:0 8px}
+
+  .badges{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+  .badge{
+    display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:650;letter-spacing:.02em;
+    padding:8px 12px;border-radius:11px;color:#dfe5ec;background:rgba(255,255,255,.06);border:1px solid var(--stroke);
+  }
+  .badge i{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:inline-block}
+  .badge.lime i{background:var(--lime)}
+  .badge.orange i{background:var(--orange)}
+
+  /* ---------- hero quick facts ---------- */
+  .quick{
+    position:relative;z-index:2;display:flex;flex-wrap:wrap;margin:22px 0 6px;
+    border-top:1px solid var(--stroke);padding-top:16px;
+  }
+  .quick .q{flex:1 1 0;min-width:0;padding:0 24px;border-left:1px solid var(--stroke)}
+  .quick .q:first-child{padding-left:0;border-left:0}
+  .quick .q b{display:block;font-family:var(--mono);font-size:23px;font-weight:700;letter-spacing:-.02em;color:#f3f6f8;line-height:1.15;white-space:nowrap}
+  .quick .q b.lime{color:var(--lime)}
+  .quick .q span{display:block;margin-top:5px;font-size:11.5px;color:var(--muted);letter-spacing:.02em;line-height:1.3}
+
+  .hero-actions{position:relative;z-index:2;display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap}
+  .btn{
+    all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;
+    padding:16px 26px;border-radius:16px;font-weight:750;font-size:15.5px;letter-spacing:.03em;
+    transition:transform .15s ease, box-shadow .2s, background .2s;user-select:none;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{
+    color:#0b1000;background:linear-gradient(135deg,var(--lime) 0%,#e6ff8f 100%);
+    box-shadow:0 10px 34px rgba(200,255,46,.30), inset 0 1px 0 rgba(255,255,255,.55);
+    text-transform:uppercase;
+  }
+  .btn-primary:hover{box-shadow:0 14px 42px rgba(200,255,46,.45);transform:translateY(-1px)}
+  .btn-ghost{color:#e9eef4;background:rgba(255,255,255,.06);border:1px solid var(--stroke-2)}
+  .btn-ghost:hover{background:rgba(255,255,255,.11)}
+  .btn svg{width:18px;height:18px}
+
+  /* emblem / crosshair on hero right */
+  .emblem{
+    position:relative;width:250px;height:250px;flex:0 0 auto;margin-right:6px;margin-top:2px;
+    display:grid;place-items:center;
+  }
+  .emblem .ring{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.14)}
+  .emblem .r1{inset:0;border-style:dashed;animation:spin 28s linear infinite}
+  .emblem .r2{inset:26px;border-color:rgba(255,122,26,.45);border-top-color:transparent;border-left-color:transparent;animation:spin 9s linear infinite reverse}
+  .emblem .r3{inset:52px;border-color:rgba(200,255,46,.25)}
+  .emblem .core{
+    width:118px;height:118px;border-radius:30px;transform:rotate(45deg);
+    background:linear-gradient(135deg,#ff8b2e,#ff4d00 60%,#1a0d04);
+    box-shadow:0 18px 60px rgba(255,122,26,.45), inset 0 2px 0 rgba(255,255,255,.35);
+    display:grid;place-items:center;position:relative;overflow:hidden;
+  }
+  .emblem .core::after{
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(-45deg, rgba(0,0,0,.16) 0 6px, transparent 6px 16px);
+  }
+  .emblem .core span{transform:rotate(-45deg);font-weight:900;font-size:36px;letter-spacing:-.04em;color:#0d0703;position:relative;z-index:1}
+  .emblem .tick{position:absolute;background:rgba(255,255,255,.35)}
+  .emblem .t1{left:50%;top:-6px;width:1px;height:16px}
+  .emblem .t2{left:50%;bottom:-6px;width:1px;height:16px}
+  .emblem .t3{top:50%;left:-6px;height:1px;width:16px}
+  .emblem .t4{top:50%;right:-6px;height:1px;width:16px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- profiles row ---------- */
+  .profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;flex:0 0 auto}
+  .profile{
+    cursor:pointer;padding:18px 18px 17px;border-radius:22px;position:relative;
+    background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.025));
+    border:1px solid var(--stroke);transition:.2s;min-width:0;
+  }
+  .profile:hover{background:rgba(255,255,255,.075);transform:translateY(-2px)}
+  .profile.active{
+    border-color:rgba(200,255,46,.55);
+    background:linear-gradient(180deg,rgba(200,255,46,.12),rgba(200,255,46,.035));
+    box-shadow:0 0 0 1px rgba(200,255,46,.18), 0 16px 40px rgba(0,0,0,.35);
+  }
+  .profile .p-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .profile .p-ico{
+    width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(255,255,255,.07);border:1px solid var(--stroke);color:#dfe5ec;flex:0 0 auto;
+  }
+  .profile.active .p-ico{background:var(--lime);color:#0b1000;border-color:transparent}
+  .profile .p-ico svg{width:19px;height:19px}
+  .profile .p-check{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--stroke-2);display:grid;place-items:center;color:transparent;font-size:11px}
+  .profile.active .p-check{background:var(--lime);border-color:var(--lime);color:#0b1000}
+  .profile .p-name{margin-top:13px;font-size:15px;font-weight:750;letter-spacing:.01em}
+  .profile .p-desc{margin-top:4px;font-size:12.5px;color:var(--muted);line-height:1.35}
+  .profile .p-meta{margin-top:11px;font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.02em}
+  .profile.active .p-meta{color:#cfe96b}
+
+  /* ---------- right column ---------- */
+  .telemetry{flex:0 0 auto;padding:22px 24px 22px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .card-title{font-size:11.5px;font-weight:750;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .live{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:750;letter-spacing:.14em;color:var(--lime)}
+  .live i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.35;transform:scale(.82)}}
+
+  .metrics{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+  .metric{
+    padding:14px 15px 13px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--stroke);
+    position:relative;overflow:hidden;min-width:0;
+  }
+  .metric .m-label{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+  .metric .m-value{font-family:var(--mono);font-weight:700;font-size:34px;letter-spacing:-.03em;line-height:1.1;margin-top:5px;display:flex;align-items:baseline;gap:6px}
+  .metric .m-value small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em}
+  .metric.fps .m-value{color:var(--lime)}
+  .metric .bar{height:5px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:9px;overflow:hidden}
+  .metric .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--lime-2),var(--lime));transition:width .5s ease}
+  .metric .bar.orange i{background:linear-gradient(90deg,#ff5a00,var(--orange))}
+  .metric .bar.cyan i{background:linear-gradient(90deg,#179ecb,var(--cyan))}
+  .metric .m-sub{font-size:11px;color:var(--dim);margin-top:7px;font-weight:550}
+  .spark{position:absolute;right:12px;top:13px;width:86px;height:30px;opacity:.9}
+
+  .lib{flex:1 1 auto;min-height:0;padding:22px 24px 20px;display:flex;flex-direction:column}
+  .lib .card-head{margin-bottom:14px}
+  .lib-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;align-content:start;overflow:hidden}
+  .tile{
+    cursor:pointer;border-radius:18px;padding:15px 12px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;
+    background:rgba(255,255,255,.04);border:1px solid var(--stroke);transition:.18s;min-width:0;
+  }
+  .tile:hover{background:rgba(255,255,255,.085);transform:translateY(-2px);border-color:var(--stroke-2)}
+  .tile .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto}
+  .tile .ico svg{width:24px;height:24px}
+  .tile .t-name{font-size:12px;font-weight:650;color:#d6dce4;text-align:center;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .ico-s2{background:linear-gradient(135deg,#ff8b2e,#ff4d00);color:#190b02}
+  .ico-play{background:linear-gradient(135deg,#1a73e8,#0b57d0);color:#fff}
+  .ico-gear{background:linear-gradient(135deg,#3a4555,#232b37);color:#dfe5ec}
+  .ico-files{background:linear-gradient(135deg,#ffc83d,#ff9d00);color:#2a1a00}
+  .ico-apk{background:repeating-linear-gradient(-45deg,rgba(200,255,46,.15) 0 6px,rgba(200,255,46,.04) 6px 12px);border:1px dashed rgba(200,255,46,.5);color:var(--lime)}
+  .tile.add .t-name{color:var(--lime)}
+  .lib-foot{margin-top:auto;padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--dim)}
+  /* ---------- core status card ---------- */
+  .core-card{flex:0 0 auto;padding:20px 24px 14px}
+  .core-card .card-head{margin-bottom:8px}
+  .core-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10.5px 0;border-top:1px solid rgba(255,255,255,.055);font-size:13px}
+  .core-row:first-of-type{border-top:0}
+  .core-row .k{color:#b6bfcc;font-weight:550;display:flex;align-items:center;gap:9px;min-width:0}
+  .core-row .k i{width:6px;height:6px;border-radius:50%;background:var(--dim);flex:0 0 auto}
+  .core-row .k i.on{background:var(--lime);box-shadow:0 0 8px rgba(200,255,46,.6)}
+  .core-row .v{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid var(--stroke);color:#cfd6df;white-space:nowrap}
+  .core-row .v.ok{color:#d9ff7a;border-color:rgba(200,255,46,.28);background:rgba(200,255,46,.08)}
+
+  .lib-foot b{color:#b9c2ce;font-weight:650}
+  .lib-foot .sep{width:3px;height:3px;border-radius:50%;background:var(--dim);display:inline-block;margin:0 7px;vertical-align:middle}
+
+  /* ---------- dock ---------- */
+  footer{display:flex;align-items:center;justify-content:center;position:relative;padding-bottom:16px}
+  .dock{
+    display:flex;align-items:center;gap:4px;padding:7px;border-radius:22px;
+    background:rgba(16,20,27,.82);border:1px solid var(--stroke);backdrop-filter:blur(20px);
+    box-shadow:0 18px 50px rgba(0,0,0,.45);
+  }
+  .dock button{
+    all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:12px 18px;border-radius:16px;
+    color:#aeb7c4;font-size:13px;font-weight:650;transition:.18s;white-space:nowrap;
+  }
+  .dock button svg{width:18px;height:18px}
+  .dock button:hover{background:rgba(255,255,255,.07);color:#fff}
+  .dock button.active{background:var(--lime);color:#0b1000}
+  .dock .divider{width:1px;height:24px;background:var(--stroke);margin:0 5px}
+  .foot-note{
+    position:absolute;right:2px;bottom:26px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#566070;text-transform:uppercase;
+  }
+  .foot-left{position:absolute;left:2px;bottom:26px;font-size:11px;color:#566070;display:flex;align-items:center;gap:8px}
+  .foot-left i{width:6px;height:6px;border-radius:50%;background:var(--lime);display:inline-block;box-shadow:0 0 8px var(--lime)}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:112px;transform:translate(-50%,18px);z-index:10;
+    padding:13px 20px;border-radius:14px;background:#121821;border:1px solid var(--stroke-2);
+    box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:13.5px;font-weight:600;color:#e9eef4;
+    opacity:0;pointer-events:none;transition:.25s ease;display:flex;align-items:center;gap:10px;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1180px){
+    .emblem{width:190px;height:190px}
+    .emblem .core{width:92px;height:92px;border-radius:24px}
+    .emblem .core span{font-size:28px}
+    .app{height:auto;min-height:100vh;padding:14px 22px 0;grid-template-rows:auto auto auto;row-gap:16px}
+    header{flex-wrap:wrap;row-gap:12px}
+    .brand{order:1}
+    .top-right{order:2}
+    nav{order:3;margin-left:0;width:100%;overflow-x:auto;scrollbar-width:none}
+    nav::-webkit-scrollbar{display:none}
+    nav button{flex:1 1 0;text-align:center;padding:10px 12px;font-size:13px}
+    .hero{min-height:420px}
+  }
+  @media (max-width:980px){
+    body{overflow:auto}
+    .app{height:auto;min-height:100vh;padding:14px 16px 0}
+    main{grid-template-columns:minmax(0,1fr);gap:16px}
+    .col{gap:16px}
+    .emblem{display:none}
+    .foot-note,.foot-left{display:none}
+    footer{padding:18px 0 22px}
+    .dock{max-width:100%;overflow-x:auto;scrollbar-width:none}
+    .dock::-webkit-scrollbar{display:none}
+  }
+  @media (min-width:1181px) and (min-height:1000px){
+    .emblem{width:330px;height:330px}
+    .emblem .r2{inset:34px}
+    .emblem .r3{inset:68px}
+    .emblem .core{width:150px;height:150px;border-radius:38px}
+    .emblem .core span{font-size:48px}
+  }
+  @media (max-width:640px){
+    .profiles{grid-template-columns:1fr}
+    .lib-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .top-right .pill:not(.time){display:none}
+    .hero{padding:22px 20px}
+    .hero h1{font-size:44px}
+    .quick{gap:14px 0}
+    .quick .q{flex:1 1 50%;padding:0 0 0 14px}
+    .quick .q:nth-child(2n+1){padding-left:0;border-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .emblem .r1,.emblem .r2,.live i{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="bg"><div class="glow-line"></div></div>
+
+<div class="app">
+  <!-- ================= HEADER ================= -->
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M24 3.2 42 13.6v20.8L24 44.8 6 34.4V13.6L24 3.2Z" fill="#0d1117" stroke="#c8ff2e" stroke-width="2.2"/>
+          <path d="M24 11.5 34.2 28H13.8L24 11.5Z" fill="url(#lg)"/>
+          <path d="M24 22.5v15.2" stroke="#c8ff2e" stroke-width="3" stroke-linecap="round"/>
+          <defs><linearGradient id="lg" x1="14" y1="12" x2="34" y2="28" gradientUnits="userSpaceOnUse"><stop stop-color="#c8ff2e"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="brand-name">YUJIES<small>GAME OS</small></div>
+      <span class="brand-max">MAX</span>
+    </div>
+
+    <nav role="tablist" aria-label="Разделы">
+      <button class="active" data-tab="play" role="tab" aria-selected="true">Играть</button>
+      <button data-tab="library" role="tab" aria-selected="false">Библиотека</button>
+      <button data-tab="performance" role="tab" aria-selected="false">Производительность</button>
+      <button data-tab="settings" role="tab" aria-selected="false">Настройки</button>
+    </nav>
+
+    <div class="top-right">
+      <div class="pill"><span class="dot"></span>Vulkan • 240 FPS</div>
+      <div class="pill time" id="clock">11:53</div>
+      <div class="icon-btn" title="Wi-Fi" aria-label="Wi-Fi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 8.8a15 15 0 0 1 19 0"/><path d="M5.8 12.4a10 10 0 0 1 12.4 0"/><path d="M9 15.9a5 5 0 0 1 6 0"/><circle cx="12" cy="19.2" r="1" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <div class="icon-btn" title="Батарея 92%" aria-label="Батарея">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="7" width="16.5" height="10" rx="2.5"/><path d="M21.5 10.5v3" stroke-linecap="round"/><rect x="5" y="9.5" width="9" height="5" rx="1" fill="#c8ff2e" stroke="none"/></svg>
+      </div>
+      <div class="icon-btn" title="Настройки" aria-label="Настройки">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21.2a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08A1.7 1.7 0 0 0 10.1 3.1V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03Z"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+    <!-- LEFT -->
+    <div class="col">
+      <section class="card hero" aria-label="Избранная игра">
+        <div class="hero-top">
+          <div>
+            <div class="eyebrow">Ваша игра</div>
+            <h1>Standoff <em>2</em></h1>
+            <div class="hero-sub">Тактический шутер <span>•</span> Axlebolt <span>•</span> онлайн 5×5</div>
+            <div class="badges">
+              <span class="badge lime"><i></i>x86_64 + ARM64</span>
+              <span class="badge orange"><i></i>Vulkan</span>
+              <span class="badge"><i></i>Профиль: Макс FPS</span>
+            </div>
+          </div>
+          <div class="emblem" aria-hidden="true">
+            <div class="ring r1"></div>
+            <div class="ring r2"></div>
+            <div class="ring r3"></div>
+            <span class="tick t1"></span><span class="tick t2"></span><span class="tick t3"></span><span class="tick t4"></span>
+            <div class="core"><span>S2</span></div>
+          </div>
+        </div>
+
+        <div class="quick" aria-label="Ключевые цифры">
+          <div class="q"><b class="lime">19</b><span>пакетов отключено</span></div>
+          <div class="q"><b>0×</b><span>анимации интерфейса</span></div>
+          <div class="q"><b>240</b><span>лимит FPS</span></div>
+          <div class="q"><b>Vulkan</b><span>рендерер</span></div>
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="launchBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4a1 1 0 0 0 1.52.85l11.3-7.2a1 1 0 0 0 0-1.7L8.52 3.95A1 1 0 0 0 7 4.8Z"/></svg>
+            Запустить
+          </button>
+          <button class="btn btn-ghost" id="gameSettingsBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+            Настройки игры
+          </button>
+        </div>
+      </section>
+
+      <section class="profiles" aria-label="Профили производительности">
+        <div class="profile active" data-profile="max" role="button" tabindex="0">
+          <div class="p-head">
+            <div class="p-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.2H11L9.8 22 19.5 10.2H13L13 2Z"/></svg></div>
+            <div class="p-check">✓</div>
+          </div>
+          <div class="p-name">Макс FPS</div>
+          <div class="p-desc">Всё на скорость: лимит 240, фон вырезан</div>
+          <div class="p-meta">6 ядер • 9 ГБ • Vulkan</div>
+        </div>
+        <div class="profile" data-profile="balanced" role="button" tabindex="0">
+          <div class="p-head">
+            <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8h14M5 16h14"/><circle cx="12" cy="12" r="8.5"/></svg></div>
+            <div class="p-check">✓</div>
+          </div>
+          <div class="p-name">Баланс</div>
+          <div class="p-desc">Стабильный фреймтайм и умеренный нагрев</div>
+          <div class="p-meta">4 ядра • 6 ГБ • 120 FPS</div>
+        </div>
+        <div class="profile" data-profile="quality" role="button" tabindex="0">
+          <div class="p-head">
+            <div class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.2 14.7 9l6.3.7-4.7 4.2 1.3 6.1L12 17l-5.6 3 1.3-6.1L3 9.7 9.3 9 12 3.2Z"/></svg></div>
+            <div class="p-check">✓</div>
+          </div>
+          <div class="p-name">Качество</div>
+          <div class="p-desc">Максимальная детализация картинки</div>
+          <div class="p-meta">6 ядер • 8 ГБ • 60 FPS</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col">
+      <section class="card telemetry" aria-label="Производительность">
+        <div class="card-head">
+          <div class="card-title">Производительность</div>
+          <div class="live"><i></i>LIVE</div>
+        </div>
+        <div class="metrics">
+          <div class="metric fps">
+            <div class="m-label">FPS в игре</div>
+            <div class="m-value"><span id="mFps">198</span><small>кадр/с</small></div>
+            <svg class="spark" id="spark" viewBox="0 0 86 30" preserveAspectRatio="none" aria-hidden="true">
+              <polyline id="sparkLine" fill="none" stroke="#c8ff2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="0,20 12,14 24,17 36,9 48,12 60,7 72,11 86,6"/>
+            </svg>
+          </div>
+          <div class="metric">
+            <div class="m-label">CPU игры</div>
+            <div class="m-value"><span id="mCpu">31</span><small>% из 600</small></div>
+            <div class="bar orange"><i id="barCpu" style="width:31%"></i></div>
+          </div>
+          <div class="metric">
+            <div class="m-label">Память</div>
+            <div class="m-value"><span id="mRam">2.75</span><small>из 9.17 ГБ</small></div>
+            <div class="bar"><i id="barRam" style="width:30%"></i></div>
+          </div>
+          <div class="metric">
+            <div class="m-label">SurfaceFlinger</div>
+            <div class="m-value"><span id="mSf">18</span><small>%</small></div>
+            <div class="bar cyan"><i id="barSf" style="width:18%"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card lib" aria-label="Библиотека">
+        <div class="card-head">
+          <div class="card-title">Библиотека</div>
+          <div class="live" style="color:var(--muted)">5 приложений</div>
+        </div>
+        <div class="lib-grid">
+          <div class="tile" data-toast="Standoff 2 — запуск из библиотеки">
+            <div class="ico ico-s2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></svg></div>
+            <div class="t-name">Standoff 2</div>
+          </div>
+          <div class="tile" data-toast="Play Store — открытие">
+            <div class="ico ico-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.3 3.2 15.9 12 4.3 20.8c-.4-.3-.6-.8-.6-1.4V4.6c0-.6.2-1.1.6-1.4Zm12.9 9.9 2.9 1.8c.8.5.8 1.7 0 2.2l-2.9 1.8-3.1-2.9 3.1-2.9Z"/></svg></div>
+            <div class="t-name">Play Store</div>
+          </div>
+          <div class="tile" data-toast="Настройки Android">
+            <div class="ico ico-gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21.2a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08A1.7 1.7 0 0 0 10.1 3.1V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03Z"/></svg></div>
+            <div class="t-name">Настройки</div>
+          </div>
+          <div class="tile" data-toast="Проводник — файлы устройства">
+            <div class="ico ico-files"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4l2 2.2h7A2.5 2.5 0 0 1 21 9.7v7.3a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17V7.5Z"/></svg></div>
+            <div class="t-name">Проводник</div>
+          </div>
+          <div class="tile add" data-toast="Установка APK: выберите файл .apk">
+            <div class="ico ico-apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg></div>
+            <div class="t-name">Установить APK</div>
+          </div>
+        </div>
+        <div class="lib-foot">
+          <span><b>YUJIES Core 0.1</b> · Android 15 · x86_64 + ARM64</span>
+          <span>19 пакетов отключено<span class="sep"></span>root: off</span>
+        </div>
+      </section>
+
+      <section class="card core-card" aria-label="Ядро системы">
+        <div class="card-head">
+          <div class="card-title">Ядро YUJIES</div>
+          <div class="live">CLEAN</div>
+        </div>
+        <div class="core-row"><span class="k"><i class="on"></i>Реклама и аналитика</span><span class="v ok">Вырезано</span></div>
+        <div class="core-row"><span class="k"><i class="on"></i>Магазин MuMu</span><span class="v ok">Отключён</span></div>
+        <div class="core-row"><span class="k"><i class="on"></i>Анимации системы</span><span class="v ok">0×</span></div>
+        <div class="core-row"><span class="k"><i></i>Root-доступ</span><span class="v">Выкл</span></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= DOCK ================= -->
+  <footer>
+    <div class="foot-left"><i></i>Система готова к игре</div>
+    <div class="dock" role="toolbar" aria-label="Быстрые действия">
+      <button class="active" data-toast="Главная">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7v9a1 1 0 0 1-1 1h-5v-5.5h-5V20.5h-5a1 1 0 0 1-1-1v-9Z"/></svg>
+        Главная
+      </button>
+      <button data-toast="Игры — 1 установлено">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="5"/><path d="M8 9.5v5M5.5 12h5" stroke-linecap="round"/><circle cx="15.6" cy="10.8" r="1" fill="currentColor" stroke="none"/><circle cx="17.6" cy="13.2" r="1" fill="currentColor" stroke="none"/></svg>
+        Игры
+      </button>
+      <div class="divider"></div>
+      <button data-toast="Установка APK">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>
+        APK
+      </button>
+      <button data-toast="Скриншот сохранён">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M8.5 6 10 3.8h4L15.5 6"/><circle cx="12" cy="13" r="3.4"/></svg>
+        Скриншот
+      </button>
+      <button data-toast="Настройки YUJIES MAX">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>
+        Настройки
+      </button>
+    </div>
+    <div class="foot-note">YUJIES MAX · Launcher concept v0.1</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"><i></i><span id="toastText"></span></div>
+
+<script>
+  /* ---------- clock ---------- */
+  const clock = document.getElementById('clock');
+  function tickClock(){
+    const d = new Date();
+    clock.textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  }
+  tickClock(); setInterval(tickClock, 15000);
+
+  /* ---------- toast ---------- */
+  const toast = document.getElementById('toast');
+  const toastText = document.getElementById('toastText');
+  let toastTimer = null;
+  function showToast(text){
+    toastText.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toast.classList.remove('show'), 2200);
+  }
+
+  /* ---------- tabs ---------- */
+  document.querySelectorAll('nav button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('nav button').forEach(b=>{ b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-selected','true');
+      const names = {play:'Играть', library:'Библиотека', performance:'Производительность', settings:'Настройки'};
+      showToast('Раздел: ' + names[btn.dataset.tab]);
+    });
+  });
+
+  /* ---------- profiles ---------- */
+  const profileValues = {
+    max:      { fps: 198, cpu: 31, ram: 2.75, sf: 18, cap: 240 },
+    balanced: { fps: 118, cpu: 22, ram: 2.40, sf: 11, cap: 120 },
+    quality:  { fps: 60,  cpu: 18, ram: 2.60, sf: 8,  cap: 60  }
+  };
+  let currentProfile = 'max';
+  document.querySelectorAll('.profile').forEach(card=>{
+    const activate = ()=>{
+      document.querySelectorAll('.profile').forEach(c=>c.classList.remove('active'));
+      card.classList.add('active');
+      currentProfile = card.dataset.profile;
+      const v = profileValues[currentProfile];
+      const names = {max:'Макс FPS', balanced:'Баланс', quality:'Качество'};
+      showToast('Профиль: ' + names[currentProfile] + ' · лимит ' + v.cap + ' FPS');
+      renderTelemetry(true);
+    };
+    card.addEventListener('click', activate);
+    card.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); activate(); }});
+  });
+
+  /* ---------- telemetry simulation (значения-заглушки до подключения к ADB) ---------- */
+  const els = {
+    fps: document.getElementById('mFps'), cpu: document.getElementById('mCpu'),
+    ram: document.getElementById('mRam'), sf: document.getElementById('mSf'),
+    barCpu: document.getElementById('barCpu'), barRam: document.getElementById('barRam'),
+    barSf: document.getElementById('barSf'), spark: document.getElementById('sparkLine')
+  };
+  const history = [20,14,17,9,12,7,11,6];
+  function renderTelemetry(snap){
+    const base = profileValues[currentProfile];
+    const jitter = () => (Math.random()*6 - 3);
+    const fps = Math.max(30, Math.round(base.fps + jitter()*2 + (snap?0:jitter())));
+    els.fps.textContent = Math.min(fps, base.cap);
+    const cpu = Math.max(5, Math.round(base.cpu + jitter()));
+    els.cpu.textContent = cpu;
+    els.barCpu.style.width = Math.min(100, cpu) + '%';
+    els.ram.textContent = (base.ram + (Math.random()*0.08 - 0.04)).toFixed(2);
+    els.barRam.style.width = Math.round(base.ram/9.17*100) + '%';
+    const sf = Math.max(3, Math.round(base.sf + jitter()*0.6));
+    els.sf.textContent = sf;
+    els.barSf.style.width = Math.min(100, sf*2) + '%';
+    history.shift();
+    history.push(Math.round(28 - (Math.min(fps, base.cap)/base.cap)*22 + jitter()));
+    els.spark.setAttribute('points', history.map((y,i)=> (i*(86/(history.length-1))).toFixed(1) + ',' + Math.max(2,Math.min(28,y))).join(' '));
+  }
+  renderTelemetry(true);
+  setInterval(()=>renderTelemetry(false), 1800);
+
+  /* ---------- buttons ---------- */
+  document.getElementById('launchBtn').addEventListener('click', ()=>showToast('Запуск Standoff 2… (демо-макет)'));
+  document.getElementById('gameSettingsBtn').addEventListener('click', ()=>showToast('Настройки Standoff 2: графика, управление, FPS'));
+  document.querySelectorAll('[data-toast]').forEach(el=>{
+    el.addEventListener('click', ()=>showToast(el.dataset.toast));
+  });
+  document.querySelectorAll('.dock button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.dock button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
